@@ -1,0 +1,5 @@
+TAHAP 9 - KONTAK DAN CV
+Salin App.jsx ke folder rasyad-portfolio/src dan pilih Replace.
+Salin CV-Muhammad-Sabila-Rasyad.pdf ke folder rasyad-portfolio/public (sejajar profile.png).
+Jangan mengganti folder public atau src. Jangan mengubah projectData.js.
+Email berasal dari CV lama: konfirmasi masih aktif dan boleh dipublikasikan sebelum deploy.

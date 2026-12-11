@@ -1,0 +1,9 @@
+TAHAP 8 - GALERI SERTIFIKAT
+
+1. Ekstrak ZIP di Downloads.
+2. Salin App.jsx ke D:\PORTOFOLIO RASYAD\rasyad-portfolio\src dan pilih Replace.
+3. Salin folder sertifikat ke D:\PORTOFOLIO RASYAD\rasyad-portfolio\public\dokumentasi (sejajar dengan magang, organisasi, proyek).
+4. Jangan mengganti projectData.js atau menghapus folder lain.
+5. Refresh browser Ctrl+F5; klik menu Sertifikat.
+
+Salinan sertifikat publik: NIM, nomor siswa dan nomor identitas penandatangan tertentu disamarkan. PDF asli tidak disertakan.
