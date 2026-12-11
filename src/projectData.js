@@ -38,7 +38,13 @@ export const projects = [
         "10 MHz",
         "Bandwidth"
       ]
-    ]
+    ],
+    "report": {
+      "title": "Laporan Praktikum BTS Planning 4G",
+      "url": "/dokumentasi/laporan/bts-planning-4g.pdf",
+      "pages": 25,
+      "type": "Laporan PDF"
+    }
   },
   {
     "id": "tems",
@@ -79,7 +85,13 @@ export const projects = [
         "−92,86 dBm",
         "RxLev Full log 2"
       ]
-    ]
+    ],
+    "report": {
+      "title": "Laporan Analisis Drive Test 2G",
+      "url": "/dokumentasi/laporan/analisis-drive-test-2g.pdf",
+      "pages": 20,
+      "type": "Laporan PDF"
+    }
   },
   {
     "id": "antenna",
@@ -128,7 +140,13 @@ export const projects = [
         "1,1",
         "VSWR terbaik (1,8 GHz)"
       ]
-    ]
+    ],
+    "report": {
+      "title": "Laporan Tugas Besar Antena Mikrostrip",
+      "url": "/dokumentasi/laporan/antena-mikrostrip-24ghz.pdf",
+      "pages": 153,
+      "type": "Laporan PDF"
+    }
   },
   {
     "id": "lumina",
@@ -164,7 +182,13 @@ export const projects = [
         "src": "/dokumentasi/proyek/lumina-dashboard.webp",
         "caption": "Tampilan dashboard monitoring"
       }
-    ]
+    ],
+    "report": {
+      "title": "Presentasi Proyek LuminaGuard",
+      "url": "/dokumentasi/laporan/luminaguard.pdf",
+      "pages": 21,
+      "type": "Presentasi PDF"
+    }
   },
   {
     "id": "redesain",
@@ -192,7 +216,13 @@ export const projects = [
         "caption": "Usulan redesain topologi jaringan SMA Negeri 9 Semarang (simulasi Cisco Packet Tracer)"
       }
     ],
-    "role": "Anggota kelompok penyusun laporan; rincian pembagian tugas belum dicantumkan."
+    "role": "Anggota kelompok penyusun laporan; rincian pembagian tugas belum dicantumkan.",
+    "report": {
+      "title": "Laporan Tugas Besar Jaringan Komputer Lanjut I",
+      "url": "/dokumentasi/laporan/perancangan-jaringan-sman9.pdf",
+      "pages": 92,
+      "type": "Laporan PDF"
+    }
   },
   {
     "id": "socket",
@@ -218,7 +248,13 @@ export const projects = [
         "src": "/dokumentasi/proyek/chat-app.webp",
         "caption": "Dokumentasi hasil pengujian aplikasi chat"
       }
-    ]
+    ],
+    "report": {
+      "title": "Makalah Implementasi Chat Socket Python",
+      "url": "/dokumentasi/laporan/aplikasi-chat-socket-python.pdf",
+      "pages": 79,
+      "type": "Laporan PDF"
+    }
   },
   {
     "id": "telnet",
@@ -244,7 +280,13 @@ export const projects = [
         "src": "/dokumentasi/proyek/telnet-koneksi.webp",
         "caption": "Dokumentasi pengujian koneksi manual Telnet"
       }
-    ]
+    ],
+    "report": {
+      "title": "Presentasi Analisis Protokol Telnet",
+      "url": "/dokumentasi/laporan/presentasi-telnet.pdf",
+      "pages": 8,
+      "type": "Presentasi PDF"
+    }
   },
   {
     "id": "splicing",
@@ -284,7 +326,13 @@ export const projects = [
         "0,02 dB",
         "Estimasi redaman sambungan"
       ]
-    ]
+    ],
+    "report": {
+      "title": "Laporan Penyambungan Serat Optik",
+      "url": "/dokumentasi/laporan/penyambungan-serat-optik.pdf",
+      "pages": 5,
+      "type": "Laporan PDF"
+    }
   },
   {
     "id": "patch",
@@ -315,7 +363,13 @@ export const projects = [
         "src": "/dokumentasi/proyek/patch-cahaya.webp",
         "caption": "Pengujian transmisi cahaya"
       }
-    ]
+    ],
+    "report": {
+      "title": "Laporan Pembuatan Patch Cord",
+      "url": "/dokumentasi/laporan/pembuatan-patch-cord.pdf",
+      "pages": 9,
+      "type": "Laporan PDF"
+    }
   },
   {
     "id": "redaman",
@@ -351,7 +405,13 @@ export const projects = [
         "270 / 1000 / 2000 Hz",
         "Frekuensi modulasi"
       ]
-    ]
+    ],
+    "report": {
+      "title": "Laporan Pengukuran Redaman Serat Optik",
+      "url": "/dokumentasi/laporan/pengukuran-redaman-serat-optik.pdf",
+      "pages": 9,
+      "type": "Laporan PDF"
+    }
   },
   {
     "id": "film",

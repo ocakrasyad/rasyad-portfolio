@@ -22,9 +22,13 @@ dan telekomunikasi.
 - Pengalaman magang.
 - Pengalaman organisasi dan kepemimpinan.
 - 13 proyek akademik dengan filter kategori.
+- Detail proyek, metode pengerjaan, dan hasil evaluasi.
 - Galeri dokumentasi interaktif.
-- Integrasi video YouTube Broadcasting.
-- Galeri 5 sertifikat.
+- 10 dokumen pendukung proyek dalam format PDF.
+- Fitur melihat dan mengunduh laporan praktikum.
+- Integrasi 3 video YouTube Broadcasting.
+- Galeri 5 sertifikat dengan filter kategori.
+- Galeri hobi: naik gunung, sepak bola, dan jogging.
 - Kontak profesional.
 - Lihat dan unduh Curriculum Vitae.
 - Animasi interaktif.
@@ -42,8 +46,38 @@ dan telekomunikasi.
 | Tailwind CSS | Styling dan responsivitas |
 | Motion | Animasi website |
 | Lucide React | Ikon antarmuka |
+| Git | Version control |
 | GitHub | Repository source code |
 | Vercel | Platform deployment |
+
+## Struktur Project
+
+```text
+rasyad-portfolio/
+├── public/
+│   ├── dokumentasi/
+│   │   ├── hobi/
+│   │   ├── laporan/
+│   │   ├── magang/
+│   │   ├── organisasi/
+│   │   ├── proyek/
+│   │   └── sertifikat/
+│   ├── profile.png
+│   └── CV-Muhammad-Sabila-Rasyad.pdf
+├── src/
+│   ├── assets/
+│   ├── App.jsx
+│   ├── App.css
+│   ├── index.css
+│   ├── main.jsx
+│   └── projectData.js
+├── .gitignore
+├── index.html
+├── package.json
+├── package-lock.json
+├── vite.config.js
+└── README.md
+```
 
 ## Menjalankan Project Secara Lokal
 
@@ -72,10 +106,23 @@ dengan bantuan ChatGPT sebagai AI Coding Assistant.
 
 Proses pengembangan meliputi perencanaan desain,
 pengumpulan dokumentasi, implementasi kode,
-pengujian fitur, debugging, dan persiapan deployment.
+pengujian fitur, debugging, dan deployment.
 
 Konten portofolio menggunakan pengalaman, dokumentasi,
-sertifikat, dan hasil proyek akademik pribadi.
+sertifikat, laporan praktikum, dan hasil proyek akademik
+yang telah dikerjakan secara individu maupun kelompok.
+
+## Deployment
+
+Website dipublikasikan menggunakan Vercel yang
+terintegrasi dengan repository GitHub.
+
+Pembaruan source code pada branch main akan
+memicu proses deployment secara otomatis.
+
+## Repository GitHub
+
+https://github.com/ocakrasyad/rasyad-portfolio
 
 ## Pengembang
 

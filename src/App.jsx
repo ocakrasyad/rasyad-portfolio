@@ -6,7 +6,7 @@ import { Menu, X, ArrowRight, Mail, RadioTower, GraduationCap, FolderOpen, Award
 const navLinks = [
   ['Beranda', 'home'], ['Tentang Saya', 'about'], ['Pendidikan', 'education'],
   ['Keahlian', 'skills'], ['Pengalaman', 'experience'], ['Organisasi', 'organization'],
-  ['Proyek', 'projects'], ['Sertifikat', 'certificates'], ['Kontak', 'contact'],
+  ['Proyek', 'projects'], ['Sertifikat', 'certificates'], ['Hobi', 'hobi'], ['Kontak', 'contact'],
 ]
 const stats = [
   { value: '13', label: 'Proyek Akademik', icon: FolderOpen },
@@ -43,14 +43,14 @@ function Tags({ items }) {
   return <div className="flex flex-wrap gap-2">{items.map(item => <span key={item} className="rounded-md border border-cyan-400/20 bg-cyan-400/5 px-3 py-2 text-sm text-slate-300">{item}</span>)}</div>
 }
 
-function Gallery({ photos, title }) {
+function Gallery({ photos, title, columns = "grid-cols-2 lg:grid-cols-3" }) {
   const dialog = useRef(null)
   const [active, setActive] = useState(0)
   const photo = photos[active]
   const move = (step) => setActive(i => (i + step + photos.length) % photos.length)
   return <>
-    <h3 className="mt-10 mb-5 text-2xl font-bold">{title}</h3>
-    <div className="grid grid-cols-2 gap-4 lg:grid-cols-3">
+    {title && <h3 className="mt-10 mb-5 text-2xl font-bold">{title}</h3>}
+    <div className={`grid gap-4 ${columns}`}>
       {photos.map((item, i) => <button key={item.src} type="button" onClick={() => { setActive(i); dialog.current.showModal() }} className="group overflow-hidden rounded-xl border border-white/10 bg-[#11263C]/40 text-left transition hover:border-cyan-400/50 focus-visible:outline-2 focus-visible:outline-cyan-400">
         <div className="relative aspect-[4/3] overflow-hidden bg-slate-900">
           <img src={item.src} alt={item.caption} loading="lazy" className={`h-full w-full transition duration-300 group-hover:scale-105 ${item.src === '/dokumentasi/organisasi/3.webp' ? 'object-cover object-top' : 'object-contain'}`} />
@@ -59,7 +59,7 @@ function Gallery({ photos, title }) {
         <p className="p-4 text-sm text-slate-300">{item.caption}</p>
       </button>)}
     </div>
-    <dialog ref={dialog} aria-label={title} onClick={e => { if (e.target === dialog.current) dialog.current.close() }} onKeyDown={e => { if (e.key === 'ArrowLeft') move(-1); if (e.key === 'ArrowRight') move(1) }} className="fixed inset-0 m-auto max-h-[94vh] w-[94vw] max-w-5xl overflow-auto rounded-2xl border border-cyan-400/30 bg-[#080F1E] p-4 text-white backdrop:bg-black/85">
+    <dialog ref={dialog} aria-label={title || "Pratinjau foto hobi"} onClick={e => { if (e.target === dialog.current) dialog.current.close() }} onKeyDown={e => { if (e.key === 'ArrowLeft') move(-1); if (e.key === 'ArrowRight') move(1) }} className="fixed inset-0 m-auto max-h-[94vh] w-[94vw] max-w-5xl overflow-auto rounded-2xl border border-cyan-400/30 bg-[#080F1E] p-4 text-white backdrop:bg-black/85">
       <div className="mb-3 flex items-center justify-between gap-3">
         <p className="text-sm text-slate-300">{active + 1} / {photos.length}</p>
         <button type="button" onClick={() => dialog.current.close()} aria-label="Tutup foto" className="rounded-lg p-2 text-cyan-400 hover:bg-white/10"><X /></button>
@@ -102,6 +102,19 @@ function AcademicProjects({ reduceMotion }) {
           <h4 className="mt-8 mb-4 text-lg font-semibold">Kompetensi yang dikembangkan</h4><Tags items={p.skills}/>
           {p.photos.length > 0 && <Gallery key={p.id} photos={p.photos} title="Dokumentasi Proyek" />}
           {p.video && <div className="mt-8"><h4 className="mb-4 text-lg font-semibold">Hasil Produksi</h4>{playing === p.id ? <iframe className="aspect-video w-full max-w-3xl rounded-xl border border-white/10" src={`https://www.youtube-nocookie.com/embed/${p.video}?autoplay=1`} title={p.title} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen /> : <button type="button" onClick={()=>setPlaying(p.id)} className="flex aspect-video w-full max-w-3xl flex-col items-center justify-center gap-3 rounded-xl border border-white/10 bg-[#080F1E] text-cyan-300 hover:border-cyan-400"><Video size={42}/><span>Putar video YouTube</span><span className="text-xs text-slate-400">Memuat pemutar eksternal setelah diklik</span></button>}<a className="mt-4 inline-flex items-center gap-2 text-sm text-cyan-300 underline" href={`https://youtu.be/${p.video}`} target="_blank" rel="noopener noreferrer">Tonton langsung di YouTube <ArrowRight size={16}/></a></div>}
+          {p.report && <div className="mt-8">
+            <h4 className="mb-4 text-lg font-semibold">Dokumen Pendukung</h4>
+            <div className="rounded-xl border border-white/10 bg-[#080F1E] p-4 sm:p-5">
+              <div className="flex items-start gap-3">
+                <FolderOpen size={28} className="mt-1 shrink-0 text-cyan-400" />
+                <div className="min-w-0"><p className="break-words font-semibold text-white">{p.report.title}</p><p className="mt-1 text-sm text-slate-400">{p.report.type} · {p.report.pages} halaman</p></div>
+              </div>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <a href={p.report.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-lg bg-cyan-400 px-4 py-2.5 text-sm font-semibold text-slate-950 hover:bg-cyan-300 focus-visible:outline-2 focus-visible:outline-cyan-400">{p.report.type === 'Presentasi PDF' ? 'Lihat Presentasi' : 'Lihat Laporan'} <ArrowRight size={17}/></a>
+                <a href={p.report.url} download className="inline-flex items-center gap-2 rounded-lg border border-cyan-400/40 px-4 py-2.5 text-sm font-medium text-cyan-300 hover:bg-cyan-400/10 focus-visible:outline-2 focus-visible:outline-cyan-400"><Download size={17}/> Unduh PDF</a>
+              </div>
+            </div>
+          </div>}
           <p className="mt-8 border-t border-white/10 pt-4 text-xs leading-relaxed text-slate-400">Sumber: {p.source}</p>
         </div>}
       </motion.article>})}
@@ -165,7 +178,7 @@ function App() {
     <header className="fixed top-0 left-0 z-50 w-full border-b border-white/10 bg-[#080F1E]/90 backdrop-blur-xl">
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-5">
         <a href="#home" className="flex shrink-0 items-center gap-2"><RadioTower size={25} className="text-cyan-400" /><span className="text-xl font-bold tracking-widest">RASYAD<span className="text-cyan-400">.</span></span></a>
-        <div className="hidden items-center gap-5 xl:flex">{navLinks.map(([name, id]) => <a key={id} href={`#${id}`} className="text-sm text-slate-300 transition-colors hover:text-cyan-400">{name}</a>)}</div>
+        <div className="hidden items-center gap-3 xl:flex 2xl:gap-5">{navLinks.map(([name, id]) => <a key={id} href={`#${id}`} className="text-sm text-slate-300 transition-colors hover:text-cyan-400">{name}</a>)}</div>
         <a href="#contact" className="hidden shrink-0 rounded-lg border border-cyan-400/50 px-5 py-2 text-sm text-cyan-400 transition hover:bg-cyan-400 hover:text-slate-950 xl:block">Hubungi Saya</a>
         <button type="button" className="text-cyan-400 xl:hidden" onClick={() => setMenuOpen(v => !v)} aria-label="Buka atau tutup navigasi" aria-expanded={menuOpen}>{menuOpen ? <X /> : <Menu />}</button>
       </nav>
@@ -258,6 +271,17 @@ function App() {
     <Section id="projects" label="PORTOFOLIO AKADEMIK" title="Proyek" accent="Mata Kuliah"><AcademicProjects reduceMotion={reduceMotion} /></Section>
     {/* SERTIFIKAT */}
     <Section id="certificates" label="PENGHARGAAN DAN PELATIHAN" title="Galeri" accent="Sertifikat"><CertificateGallery reduceMotion={reduceMotion} /></Section>
+    {/* HOBI */}
+    <section id="hobi" className="mx-auto max-w-7xl px-6 py-12 md:py-16">
+      <h2 className="text-3xl font-bold text-cyan-400 sm:text-4xl">Hobi</h2>
+      <motion.div {...reveal} className="mt-7">
+        <Gallery columns="grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" photos={[
+          { src: '/dokumentasi/hobi/naik-gunung.webp', caption: 'Naik Gunung' },
+          { src: '/dokumentasi/hobi/sepak-bola.webp', caption: 'Sepak Bola' },
+          { src: '/dokumentasi/hobi/jogging.webp', caption: 'Jogging' },
+        ]} />
+      </motion.div>
+    </section>
     {/* KONTAK PROFESIONAL DAN CV */}
     <Section id="contact" label="KONTAK" title="Mari" accent="Terhubung">
       <p className="mt-5 max-w-3xl leading-relaxed text-slate-400">Saya terbuka untuk kesempatan belajar, kolaborasi, pengembangan teknologi, serta peluang karier di bidang telekomunikasi dan jaringan.</p>
