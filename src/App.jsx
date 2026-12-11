@@ -191,22 +191,25 @@ function App() {
         <motion.div initial={reduceMotion ? false : { opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }}>
           <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-400/5 px-4 py-2 text-xs text-cyan-400"><span className="h-2 w-2 rounded-full bg-cyan-400 motion-safe:animate-pulse" />Mahasiswa Teknik Telekomunikasi</div>
           <p className="mb-4 text-sm tracking-[0.3em] text-cyan-400">HALO, SAYA</p>
-          <h1 className="text-4xl leading-tight font-bold sm:text-5xl xl:text-6xl">Muhammad<br />Sabila <span className="text-cyan-400">Rasyad</span></h1>
-          <h2 className="mt-6 text-xl font-medium text-slate-300">Menghubungkan Teknologi, Teknik, dan Inovasi.</h2>
+          <motion.h1 initial={reduceMotion ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65, delay: reduceMotion ? 0 : 0.12 }} className="text-4xl leading-tight font-bold text-white sm:text-5xl xl:text-6xl">Muhammad<br />Sabila Rasyad</motion.h1>
+          <motion.h2 initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: reduceMotion ? 0 : 0.4 }} className="mt-6 text-2xl font-extrabold text-cyan-400" style={{ fontWeight: 800 }}>Telecommunications Engineer</motion.h2>
           <p className="mt-5 max-w-xl leading-relaxed text-slate-400">Mahasiswa semester 7 Teknik Telekomunikasi dengan pengalaman di bidang komunikasi satelit, jaringan seluler, teknik RF, serat optik, jaringan komputer, serta Internet of Things (IoT).</p>
           <div className="mt-6 flex items-center gap-3 text-sm text-slate-400"><GraduationCap className="text-cyan-400" />Politeknik Negeri Semarang</div>
-          <div className="mt-9 flex flex-wrap gap-4">
-            <a href="#projects" className="flex items-center gap-2 rounded-lg bg-cyan-400 px-6 py-3 font-semibold text-slate-950 transition hover:bg-cyan-300">Jelajahi Proyek <ArrowRight size={19} /></a>
-            <a href="/CV-Muhammad-Sabila-Rasyad.pdf" download className="flex items-center gap-2 rounded-lg border border-cyan-400/50 px-6 py-3 font-medium text-cyan-400 transition hover:bg-cyan-400/10"><Download size={19} /> Unduh CV</a>
-            <a href="#contact" className="flex items-center gap-2 rounded-lg border border-cyan-400/50 px-6 py-3 font-medium text-cyan-400 transition hover:bg-cyan-400/10"><Mail size={19} />Hubungi Saya</a>
-          </div>
+          <motion.div initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: reduceMotion ? 0 : 0.6 }} className="mt-9 flex flex-wrap gap-4">
+            <a href="#projects" className="flex items-center gap-2 rounded-lg bg-cyan-400 px-6 py-3 font-semibold text-slate-950 transition hover:bg-cyan-300 motion-safe:hover:-translate-y-1 hover:shadow-[0_0_22px_rgba(34,211,238,0.3)]">Jelajahi Proyek <ArrowRight size={19} /></a>
+            <a href="/CV-Muhammad-Sabila-Rasyad.pdf" download className="flex items-center gap-2 rounded-lg border border-cyan-400/50 px-6 py-3 font-medium text-cyan-400 transition hover:bg-cyan-400/10 motion-safe:hover:-translate-y-1 hover:shadow-[0_0_18px_rgba(34,211,238,0.18)]"><Download size={19} /> Unduh CV</a>
+            <a href="#contact" className="flex items-center gap-2 rounded-lg border border-cyan-400/50 px-6 py-3 font-medium text-cyan-400 transition hover:bg-cyan-400/10 motion-safe:hover:-translate-y-1 hover:shadow-[0_0_18px_rgba(34,211,238,0.18)]"><Mail size={19} />Hubungi Saya</a>
+          </motion.div>
         </motion.div>
         <motion.div initial={reduceMotion ? false : { opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.9 }} className="relative flex justify-center">
           <div className="absolute top-1/2 left-1/2 h-[80%] w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-cyan-400/25 bg-cyan-400/5" />
-          <div className="absolute top-1/2 left-1/2 h-[95%] w-[95%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-cyan-400/15" />
-          <img src="/profile.png" alt="Muhammad Sabila Rasyad" className="relative z-10 h-auto max-h-[520px] w-full max-w-[400px] object-contain drop-shadow-[0_0_30px_rgba(34,211,238,0.15)]" />
+          <motion.div aria-hidden="true" initial={false} animate={reduceMotion ? { rotate: 0 } : { rotate: 360 }} transition={{ duration: reduceMotion ? 0 : 4, ease: 'easeInOut' }} className="pointer-events-none absolute top-1/2 left-1/2 h-[95%] w-[95%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-cyan-400/25">
+            <span className="absolute left-1/2 top-0 h-2 w-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-300 shadow-[0_0_14px_#22d3ee]" />
+            <span className="absolute bottom-0 left-1/2 h-1.5 w-1.5 -translate-x-1/2 translate-y-1/2 rounded-full bg-cyan-400/70" />
+          </motion.div>
+          <motion.img initial={false} animate={reduceMotion ? { y: 0 } : { y: [0, -9, 0, -9, 0] }} transition={{ duration: reduceMotion ? 0 : 4.4, ease: "easeInOut" }} src="/profile.png" alt="Muhammad Sabila Rasyad" className="relative z-10 h-auto max-h-[520px] w-full max-w-[400px] object-contain drop-shadow-[0_0_30px_rgba(34,211,238,0.15)]" />
         </motion.div>
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:col-span-2">{stats.map(stat => <motion.div key={stat.label} whileHover={reduceMotion ? undefined : { y: -5 }} className="rounded-xl border border-white/10 bg-[#11263C]/60 p-5 transition hover:border-cyan-400/40"><stat.icon size={24} className="mb-4 text-cyan-400" /><h3 className="text-3xl font-bold">{stat.value}</h3><p className="mt-1 text-sm text-slate-400">{stat.label}</p></motion.div>)}</div>
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:col-span-2">{stats.map((stat, i) => <motion.div key={stat.label} initial={reduceMotion ? false : { opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.45, delay: reduceMotion ? 0 : i * 0.12 }} whileHover={reduceMotion ? undefined : { y: -5 }} className="rounded-xl border border-white/10 bg-[#11263C]/60 p-5 transition hover:border-cyan-400/40"><stat.icon size={24} className="mb-4 text-cyan-400" /><h3 className="text-3xl font-bold">{stat.value}</h3><p className="mt-1 text-sm text-slate-400">{stat.label}</p></motion.div>)}</div>
       </div>
     </section>
     {/* TENTANG SAYA */}
