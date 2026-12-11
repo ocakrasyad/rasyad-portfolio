@@ -5,8 +5,8 @@ import { Menu, X, ArrowRight, Mail, RadioTower, GraduationCap, FolderOpen, Award
 
 const navLinks = [
   ['Beranda', 'home'], ['Tentang Saya', 'about'], ['Pendidikan', 'education'],
-  ['Keahlian', 'skills'], ['Pengalaman', 'experience'], ['Organisasi', 'organization'],
-  ['Proyek', 'projects'], ['Sertifikat', 'certificates'], ['Hobi', 'hobi'], ['Kontak', 'contact'],
+  ['Keahlian', 'skills'], ['Hobi', 'hobi'], ['Pengalaman', 'experience'], ['Organisasi', 'organization'],
+  ['Proyek', 'projects'], ['Sertifikat', 'certificates'], ['Kontak', 'contact'],
 ]
 const stats = [
   { value: '13', label: 'Proyek Akademik', icon: FolderOpen },
@@ -33,8 +33,8 @@ const cardClass = 'rounded-2xl border border-white/10 bg-[#11263C]/40 p-6 transi
 
 function Section({ id, label, title, accent, children }) {
   return <section id={id} className="mx-auto max-w-7xl px-6 py-20 md:py-24">
-    <p className="text-sm tracking-[0.3em] text-cyan-400">{label}</p>
-    <h2 className="mt-3 text-3xl font-bold sm:text-4xl">{title} <span className="text-cyan-400">{accent}</span></h2>
+    <p className="text-sm font-extrabold tracking-[0.3em] text-cyan-400" style={{ fontWeight: 800 }}>{label}</p>
+    <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">{title} {accent}</h2>
     {children}
   </section>
 }
@@ -190,7 +190,7 @@ function App() {
       <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 px-6 lg:grid-cols-2">
         <motion.div initial={reduceMotion ? false : { opacity: 0, x: -40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }}>
           <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-400/5 px-4 py-2 text-xs text-cyan-400"><span className="h-2 w-2 rounded-full bg-cyan-400 motion-safe:animate-pulse" />Mahasiswa Teknik Telekomunikasi</div>
-          <p className="mb-4 text-sm tracking-[0.3em] text-cyan-400">HALO, SAYA</p>
+          <p className="mb-4 text-sm font-extrabold tracking-[0.3em] text-cyan-400" style={{ fontWeight: 800 }}>HALO, SAYA</p>
           <motion.h1 initial={reduceMotion ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.65, delay: reduceMotion ? 0 : 0.12 }} className="text-4xl leading-tight font-bold text-white sm:text-5xl xl:text-6xl">Muhammad<br />Sabila Rasyad</motion.h1>
           <motion.h2 initial={reduceMotion ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: reduceMotion ? 0 : 0.4 }} className="mt-6 text-2xl font-extrabold text-cyan-400" style={{ fontWeight: 800 }}>Telecommunications Engineer</motion.h2>
           <p className="mt-5 max-w-xl leading-relaxed text-slate-400">Mahasiswa semester 7 Teknik Telekomunikasi dengan pengalaman di bidang komunikasi satelit, jaringan seluler, teknik RF, serat optik, jaringan komputer, serta Internet of Things (IoT).</p>
@@ -235,7 +235,18 @@ function App() {
     <Section id="skills" label="KOMPETENSI SAYA" title="Keahlian" accent="Teknis">
       <p className="mt-4 max-w-3xl leading-relaxed text-slate-400">Pengetahuan dan keterampilan yang saya kembangkan melalui kegiatan perkuliahan, praktikum, proyek akademik, dan pengalaman magang.</p>
       <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">{technicalSkills.map(category => <motion.div key={category.title} {...reveal} whileHover={reduceMotion ? undefined : { y: -5 }} className={cardClass}><div className="mb-5 inline-flex rounded-xl bg-cyan-400/10 p-3"><category.icon size={30} className="text-cyan-400" /></div><h3 className="mb-5 text-lg font-semibold text-cyan-400">{category.title}</h3><Tags items={category.skills} /></motion.div>)}</div>
-      <h3 className="mt-12 mb-6 text-2xl font-bold">Keahlian <span className="text-cyan-400">Nonteknis</span></h3><Tags items={softSkills} />
+      <h3 className="mt-12 mb-6 text-2xl font-extrabold text-white" style={{ fontWeight: 800 }}>Keahlian Nonteknis</h3><Tags items={softSkills} />
+      {/* HOBI */}
+      <div id="hobi" className="mt-12 scroll-mt-28">
+        <h3 className="text-2xl font-extrabold text-white" style={{ fontWeight: 800 }}>Hobi</h3>
+        <motion.div {...reveal} className="mt-7">
+          <Gallery columns="grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" photos={[
+            { src: '/dokumentasi/hobi/naik-gunung.webp', caption: 'Naik Gunung' },
+            { src: '/dokumentasi/hobi/sepak-bola.webp', caption: 'Sepak Bola' },
+            { src: '/dokumentasi/hobi/jogging.webp', caption: 'Jogging' },
+          ]} />
+        </motion.div>
+      </div>
     </Section>
     {/* PENGALAMAN MAGANG */}
     <Section id="experience" label="PENGALAMAN INDUSTRI" title="Pengalaman" accent="Magang">
@@ -274,17 +285,6 @@ function App() {
     <Section id="projects" label="PORTOFOLIO AKADEMIK" title="Proyek" accent="Mata Kuliah"><AcademicProjects reduceMotion={reduceMotion} /></Section>
     {/* SERTIFIKAT */}
     <Section id="certificates" label="PENGHARGAAN DAN PELATIHAN" title="Galeri" accent="Sertifikat"><CertificateGallery reduceMotion={reduceMotion} /></Section>
-    {/* HOBI */}
-    <section id="hobi" className="mx-auto max-w-7xl px-6 py-12 md:py-16">
-      <h2 className="text-3xl font-bold text-cyan-400 sm:text-4xl">Hobi</h2>
-      <motion.div {...reveal} className="mt-7">
-        <Gallery columns="grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" photos={[
-          { src: '/dokumentasi/hobi/naik-gunung.webp', caption: 'Naik Gunung' },
-          { src: '/dokumentasi/hobi/sepak-bola.webp', caption: 'Sepak Bola' },
-          { src: '/dokumentasi/hobi/jogging.webp', caption: 'Jogging' },
-        ]} />
-      </motion.div>
-    </section>
     {/* KONTAK PROFESIONAL DAN CV */}
     <Section id="contact" label="KONTAK" title="Mari" accent="Terhubung">
       <p className="mt-5 max-w-3xl leading-relaxed text-slate-400">Saya terbuka untuk kesempatan belajar, kolaborasi, pengembangan teknologi, serta peluang karier di bidang telekomunikasi dan jaringan.</p>
